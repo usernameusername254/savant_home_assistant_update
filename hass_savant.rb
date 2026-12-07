@@ -1518,10 +1518,10 @@ def ensure_ha_subscribed(entity_ids)
     args[0] = resolve_entity(args[0]) unless args.empty?
 
     case cmd
-    when 'socket_on'  then service_call('switch', 'turn_on',  args[0])
-    when 'socket_off' then service_call('switch', 'turn_off', args[0])
-    when 'switch_on'  then service_call('switch', 'turn_on',  args[0])
-    when 'switch_off' then service_call('switch', 'turn_off', args[0])
+    when 'socket_on'  then service_call('light', 'turn_on',  args[0])
+    when 'socket_off' then service_call('light', 'turn_off', args[0])
+    when 'switch_on'  then service_call('light', 'turn_on',  args[0])
+    when 'switch_off' then service_call('light', 'turn_off', args[0])
 
     when 'dimmer_on'  then service_call('light', 'turn_on',  args[0])
     when 'dimmer_off' then service_call('light', 'turn_off', args[0])
@@ -1530,7 +1530,7 @@ def ensure_ha_subscribed(entity_ids)
       pct = [[(args[1] || '0').to_f, 0].max, 100].min
 
       if entity.to_s.start_with?('switch.')
-        service_call('switch', pct <= 0 ? 'turn_off' : 'turn_on', entity)
+        service_call('light', pct <= 0 ? 'turn_off' : 'turn_on', entity)
       elsif pct <= 0
         service_call('light', 'turn_off', entity)
       else
